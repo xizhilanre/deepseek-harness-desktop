@@ -7,6 +7,10 @@ packages:
   - native/landlock-run/packages/*
   # Product assemblies over the package tier; apps/cli owns the `dsh` bin.
   - apps/*
+  # The desktop shell is standalone: it depends only on electron/electron-builder
+  # (spawning the bundled runtime as a child process, never importing Harness
+  # packages) and is npm-managed so the root pnpm install and lockfile stay light.
+  - '!apps/desktop'
   - website
   # The runnable demo leaves join as ONE workspace member: examples/package.json
   # declares the union of every leaf's cordis.yml plugins as workspace:*, so a

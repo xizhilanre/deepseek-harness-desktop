@@ -1,0 +1,22 @@
+{
+  "name": "dsh-desktop",
+  "version": "0.1.0",
+  "description": "Desktop shell for DeepSeek Harness: spawns the bundled runtime as a child process and serves its Web UI in an Electron window",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "main": "out/main.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "npm run build && electron .",
+    "smoke": "npm run build && electron . --smoke",
+    "pack:dir": "npm run build && electron-builder --dir",
+    "pack": "npm run build && electron-builder"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "electron": "^37.0.0",
+    "electron-builder": "^26.15.3",
+    "typescript": "^6.0.0"
+  }
+}

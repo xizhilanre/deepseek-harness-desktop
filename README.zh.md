@@ -1,6 +1,34 @@
-# DeepSeek Harness
+# DeepSeek Harness — 桌面发行版
 
 [English](README.md) | 中文
+
+> **本仓库是 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) 的独立桌面发行版**
+> （`dsh`，[DeepSeek AI](https://deepseek.com) 开发的开源 agent harness，MIT © 2026 DeepSeek）。
+> 它将官方 runtime 打包为原生 **Windows 桌面应用**（Electron）：无需 Node.js、无需 pnpm、
+> 无需命令行——下载、双击，即可在本机运行同样的聊天界面。
+>
+> 上游项目：<https://github.com/deepseek-ai/deepseek-harness>
+
+## 桌面端（本仓库新增）
+
+[`apps/desktop/`](apps/desktop/) 是一个 Electron 壳，负责暂存打包好的 runtime（`resources/runtime`），
+并让应用内 WebView 指向 runtime 的本地 HTTP 服务。一切都在本机运行，代码与对话不离开 `127.0.0.1`。
+
+构建 Windows 安装包：
+
+```sh
+cd apps/desktop
+npm install
+npm run pack            # 产物在 apps/desktop/dist/（NSIS 安装包 + 便携 ZIP）
+```
+
+`scripts/desktop/stage-runtime.mjs` 将便携 Node 与 `@deepseek-ai/dsh` 依赖闭包一起打入
+`resources/runtime`（已从 git 排除）；`scripts/desktop/verify-runtime.mjs` 对暂存的闭包做冒烟测试。
+完整设计见 [docs/desktop/DESIGN.md](docs/desktop/DESIGN.md)，实现指南见 [docs/desktop/development.md](docs/desktop/development.md)。
+
+---
+
+# DeepSeek Harness
 
 DeepSeek Harness（`dsh`）是由 [DeepSeek AI](https://deepseek.com) 开发的开源 agent harness（智能体框架）。
 

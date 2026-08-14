@@ -75,6 +75,10 @@ const OVERRIDES: Record<string, { license?: string; repo?: string }> = {
   '@modelcontextprotocol/server-filesystem': { license: 'MIT / Apache-2.0', repo: 'https://github.com/modelcontextprotocol/servers' },
   // No repository field in the published manifest.
   'node-addon-require-builtin': { repo: 'https://www.npmjs.com/package/node-addon-require-builtin' },
+  // apps/desktop is npm-managed and excluded from the root pnpm workspace, so its
+  // devDependencies are not installed under root node_modules for the store to read.
+  'electron': { license: 'MIT', repo: 'https://github.com/electron/electron' },
+  'electron-builder': { license: 'MIT', repo: 'https://github.com/electron-userland/electron-builder' },
 }
 
 /**

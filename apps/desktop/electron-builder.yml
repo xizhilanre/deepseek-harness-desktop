@@ -1,0 +1,27 @@
+# electron-builder configuration for the dsh desktop shell.
+#
+# The runtime (resources/runtime) ships as extraResources — real files on disk.
+# An external Node child cannot read app.asar, so it must never be packed inside
+# it. Only the shell's own compiled JS (out/**) goes into the asar.
+appId: com.dsh.desktop
+productName: DSH Desktop
+directories:
+  output: dist
+files:
+  - out/**
+  - package.json
+extraResources:
+  - from: ../../resources/runtime
+    to: runtime
+    filter:
+      - '**/*'
+win:
+  target:
+    - nsis
+    - zip
+  icon: assets/icon.ico
+  artifactName: ${productName}-${version}-${arch}.${ext}
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
